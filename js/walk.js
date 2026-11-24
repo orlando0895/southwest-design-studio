@@ -8,11 +8,11 @@
   var stage = sec.querySelector(".stage"), canvas = stage.querySelector("canvas"), ctx = canvas.getContext("2d");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var N = 166, BASE = sec.getAttribute("data-base");
-  var HOLD = 12, LAST = N - 1, ENDS = { d: N - 1, m: 143 };
+  var HOLD = 12, LAST = N - 1, ENDS = { d: 122, m: 119 };
   // scroll progress -> frame: hero hold, walk to the kitchen, pause for hotspots, walk to Level 2, arrival hold
   var KEYS = [];
   function keys() { KEYS = [[0, 0], [0.045, 0], [0.16, HOLD], [0.31, HOLD], [0.93, LAST], [1, LAST]]; STEPS[STEPS.length - 1] = LAST; }
-  var STEPS = [0, HOLD, 43, 83, 118, 143, LAST];
+  var STEPS = [0, HOLD, 43, 83, LAST];
   // frames with no camera blur (sharpest of their neighbours, scored offline); the walk comes to rest on these
   var SHARP = {"d":[11,12,21,25,40,48,56,63,72,87,96,107,119,122,127,140,143,145,164,165],"m":[9,12,14,29,34,40,45,48,56,63,72,76,80,89,95,98,103,106,112,119,127,131,140,143,145,151,164,165]};
   function sharpNear(f) {
