@@ -1,8 +1,24 @@
 <section class="hh" id="hero" aria-labelledby="hh-h">
+  <style>
+    .hh-media .hh-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;animation:hh-crossfade 36s ease-in-out infinite both}
+    .hh-media .hh-slide:first-child{opacity:1}
+    .hh-media .hh-slide:nth-child(1){animation-delay:-1.2s}
+    .hh-media .hh-slide:nth-child(2){animation-delay:6.0s}
+    .hh-media .hh-slide:nth-child(3){animation-delay:12.0s}
+    .hh-media .hh-slide:nth-child(4){animation-delay:18.0s}
+    .hh-media .hh-slide:nth-child(5){animation-delay:24.0s}
+    .hh-media .hh-slide:nth-child(6){animation-delay:30.0s}
+    @keyframes hh-crossfade{0%{opacity:0}3.3333%{opacity:1}16.6667%{opacity:1}20.0000%{opacity:0}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){.hh-media .hh-slide{display:none;animation:none!important}.hh-media .hh-slide:first-child{display:block;opacity:1}}
+  </style>
   <div class="hh-media" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="{pre}media/hero/hero-poster.jpg" data-p="{pre}media/hero/hero-p.mp4" data-l="{pre}media/hero/hero.mp4" data-pp="{pre}media/hero/hero-poster-p.jpg"></video>
+    <img class="hh-slide" src="{pre}media/hero/hero-kitchen.jpg" alt="" fetchpriority="high" decoding="sync">
+    <img class="hh-slide" src="{pre}media/hero/hero-bb-kitchen.jpg" alt="" loading="eager" decoding="async">
+    <img class="hh-slide" src="{pre}media/hero/hero-wine-black.jpg" alt="" loading="eager" decoding="async">
+    <img class="hh-slide" src="{pre}media/hero/hero-vanities.jpg" alt="" loading="eager" decoding="async">
+    <img class="hh-slide" src="{pre}media/hero/hero-wine-oak.jpg" alt="" loading="eager" decoding="async">
+    <img class="hh-slide" src="{pre}media/hero/hero-1951.jpg" alt="" loading="eager" decoding="async">
   </div>
-  <script>(function(){var v=document.currentScript.previousElementSibling.querySelector("video");var p=matchMedia("(orientation: portrait)").matches;if(p)v.poster=v.dataset.pp;v.src=p?v.dataset.p:v.dataset.l;})();</script>
   <div class="wrap">
     <p class="num">Southwest Design Studio &middot; Scottsdale</p>
     <h1 id="hh-h" class="d1">Homes that <em>feel finished.</em></h1>
