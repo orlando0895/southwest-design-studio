@@ -190,7 +190,7 @@
   // end of the walk: the Level 02 link jumps to the three rooms below
   var nextLink = stage.querySelector(".w-next");
   if (nextLink) nextLink.addEventListener("click", function (e) {
-    var t = document.getElementById("real-rooms"); if (!t) return;
+    var t = document.getElementById("real-rooms") || document.getElementById("film"); if (!t) return;
     e.preventDefault();
     if (window.SWDS_LENIS) window.SWDS_LENIS.scrollTo(t, { offset: -20 }); else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   });

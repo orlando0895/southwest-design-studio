@@ -120,7 +120,7 @@ for key, p in PAGES.items():
     body = (ROOT / "src/pages" / f"{key}.html").read_text()
     body = body.replace("{pre}", pre).replace("{arrow}", ARROW)
     body = hf(body, pre)
-    extra = f'<script src="{pre}js/walk.js" defer></script>' if key == "home" else ""
+    extra = f'<script src="{pre}js/walk.js" defer></script>' if key == "about" else ""
     html = LAYOUT.format(robots=("" if LAUNCH else '<meta name="robots" content="noindex, nofollow">'), site=SITE, outurl=("" if key == "home" else p["out"].replace("index.html","")),title=p["title"], desc=p["desc"], pre=pre, arrow=ARROW, key=key, word=WORDS[key],
                          nav=links(pre, p["nav"]), mnav=links(pre, p["nav"], True), fnav=links(pre, p["nav"]),
                          body=body.strip(), extra=extra)
