@@ -741,3 +741,5 @@ body.leaving{opacity:0;transition:opacity .26s ease}
 .hh-call a{color:#F4ECDF;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.hh .lede{font-size:1rem}.hh h1{font-size:clamp(2.3rem,10.5vw,3.2rem)}.hh-cap{top:auto;bottom:auto;top:calc(var(--hd) + .6rem)}}
 @media (min-width:701px){.hh h1{max-width:19ch}}
+.hh-media video{pointer-events:none}
+.hh-media video::-webkit-media-controls,.hh-media video::-webkit-media-controls-panel,.hh-media video::-webkit-media-controls-play-button,.hh-media video::-webkit-media-controls-start-playback-button,.hh-media video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none!important;opacity:0!important}
