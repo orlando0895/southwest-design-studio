@@ -743,3 +743,5 @@ body.leaving{opacity:0;transition:opacity .26s ease}
 @media (min-width:701px){.hh h1{max-width:19ch}}
 .hh-media video{pointer-events:none}
 .hh-media video::-webkit-media-controls,.hh-media video::-webkit-media-controls-panel,.hh-media video::-webkit-media-controls-play-button,.hh-media video::-webkit-media-controls-start-playback-button,.hh-media video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none!important;opacity:0!important}
+.hh-word{display:inline-block;transition:opacity .25s ease,transform .25s ease}.hh-word.out{opacity:0;transform:translateY(.15em)}
+.hh-word{display:block;width:max-content}
