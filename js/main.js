@@ -33,6 +33,7 @@
   var hd = $(".hd"), lastY = scrollY, mb = $(".menu-btn"), menu = $("#menu");
   addEventListener("scroll", function () {
     var y = scrollY;
+    if (hd) hd.classList.toggle("solid", y > 40);
     if (hd && !(menu && menu.classList.contains("open"))) { if (y > 160 && y > lastY + 2) hd.classList.add("hide"); else if (y < lastY - 2 || y < 160) hd.classList.remove("hide"); }
     lastY = y;
   }, { passive: true });
