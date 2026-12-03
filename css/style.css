@@ -785,5 +785,6 @@ body.leaving{opacity:0;transition:opacity .26s ease}
   .bgp::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,10,0) 20%,rgba(10,10,10,0) 80%,var(--bg) 100%),linear-gradient(90deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.72) 50%,rgba(10,10,10,.8) 100%)}
 }
 
-.bg-details::before{background-image:url(../img/bg/details-m.webp)}
-@media (min-width:701px){.bg-details::before{background-image:url(../img/bg/details.webp)}}
+.bg-details::before{background-image:url("https://images.unsplash.com/photo-1690983321303-f510e0575644?fm=jpg&q=70&auto=format&fit=crop&w=1000");filter:none;inset:0}
+.bg-details::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 82%,var(--bg) 100%),rgba(10,10,10,.35)!important}
+@media (min-width:701px){.bg-details::before{background-image:url("https://images.unsplash.com/photo-1690983321303-f510e0575644?fm=jpg&q=70&auto=format&fit=crop&w=2200")}.bg-details::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 82%,var(--bg) 100%),linear-gradient(90deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.25) 60%,rgba(10,10,10,.35) 100%)!important}}
