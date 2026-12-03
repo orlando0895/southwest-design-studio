@@ -784,3 +784,6 @@ body.leaving{opacity:0;transition:opacity .26s ease}
   .bg-preview::before{background-image:url(../img/bg/preview.webp)}
   .bgp::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,10,0) 20%,rgba(10,10,10,0) 80%,var(--bg) 100%),linear-gradient(90deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.72) 50%,rgba(10,10,10,.8) 100%)}
 }
+
+.bg-details::before{background-image:url(../img/bg/details-m.webp)}
+@media (min-width:701px){.bg-details::before{background-image:url(../img/bg/details.webp)}}
