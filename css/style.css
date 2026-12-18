@@ -800,3 +800,28 @@ body.leaving{opacity:0;transition:opacity .26s ease}
 @media (min-width:1024px){.close-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;column-gap:4.5rem}.close-map{display:block;height:400px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}}
 .close-info .facts{margin-top:clamp(2rem,5vw,3rem)}
 @media (min-width:1024px){.close-map{height:520px}}
+.appt{display:inline-block;margin-top:.35rem;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;color:var(--amber,#EE8310);font-weight:700}
+@media (min-width:1024px){
+  #film .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(3rem,6vw,6rem)}
+  #film .sec-head{grid-column:1;grid-row:2;margin:0}
+  #film .film-cap{grid-column:1;grid-row:3;margin-top:1.4rem;align-self:start;flex-direction:column;max-width:30rem;font-size:.95rem}
+  #film .film{grid-column:2;grid-row:1/span 4;aspect-ratio:9/16;height:min(80svh,780px);width:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+}
+@media (min-width:1024px){
+  .gal-track{gap:1rem;scroll-snap-type:x proximity}
+  .gal-s{flex:0 0 auto;width:auto;scroll-snap-align:start}
+  .gal-s img{height:100%;width:auto;max-width:none;object-fit:cover}
+  .gal-s figcaption b{font-size:clamp(1.4rem,1.8vw,1.9rem)}
+  .gal-s figcaption span{font-size:.85rem}
+}
+.bg-tile{color:var(--ink);background:#ECEAE6}
+.bg-tile::before{background-image:url("https://images.unsplash.com/photo-1613096061311-9a839e855a3f?fm=jpg&q=70&auto=format&fit=crop&w=1000");filter:none;inset:0}
+.bg-tile::after{background:linear-gradient(180deg,rgba(236,234,230,.55),rgba(236,234,230,.35)) !important}
+@media (min-width:701px){.bg-tile::before{background-image:url("https://images.unsplash.com/photo-1613096061311-9a839e855a3f?fm=jpg&q=70&auto=format&fit=crop&w=2200")}.bg-tile::after{background:linear-gradient(90deg,rgba(240,238,234,.82) 0%,rgba(240,238,234,.55) 50%,rgba(240,238,234,.2) 100%) !important}}
+.bg-tile h2,.bg-tile .d3{color:var(--ink)}
+.bg-tile p,.bg-tile .lede{color:var(--ink2)}
+.bg-tile .num{color:var(--amber-deep)}
+.bg-tile .why-ph{box-shadow:0 30px 60px -25px rgba(22,18,14,.45)}
+.bg-tile .copy{color:#2E2B27}
+@media (min-width:1024px){[aria-labelledby="s3-h"] .svc-media{overflow:hidden}[aria-labelledby="s3-h"] .svc-media img{transform:scale(1.18);transform-origin:100% 0}}
+@media (min-width:1024px){#fl-h{font-size:clamp(2.4rem,3.3vw,3.4rem);line-height:1.02}}

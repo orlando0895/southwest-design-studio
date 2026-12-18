@@ -51,7 +51,7 @@ LAYOUT = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="{pre}img/brand/favicon.png">
 <link rel="apple-touch-icon" href="{pre}img/brand/mark-180.png">
 <script>document.documentElement.classList.add("js");</script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Southwest Design Studio","description":"Interior design showroom","telephone":"+1-877-646-0167","address":{{"@type":"PostalAddress","streetAddress":"15001 N Hayden Rd Ste 111","addressLocality":"Scottsdale","addressRegion":"AZ","postalCode":"85260","addressCountry":"US"}},"openingHours":"Mo-Fr 09:00-17:00","areaServed":["Paradise Valley","Scottsdale","Phoenix","Fountain Hills","Carefree","Cave Creek","Mesa","Chandler","Gilbert"],"logo":"{site}/img/brand/logo.png","parentOrganization":{{"@type":"Organization","name":"Southwest Corridor"}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Southwest Design Studio","description":"Interior design showroom","telephone":"+1-877-646-0167","address":{{"@type":"PostalAddress","streetAddress":"15001 N Hayden Rd Ste 111","addressLocality":"Scottsdale","addressRegion":"AZ","postalCode":"85260","addressCountry":"US"}},"openingHours":"Mo-Fr 09:00-16:00","areaServed":["Paradise Valley","Scottsdale","Phoenix","Fountain Hills","Carefree","Cave Creek","Mesa","Chandler","Gilbert"],"logo":"{site}/img/brand/logo.png","parentOrganization":{{"@type":"Organization","name":"Southwest Corridor"}}}}</script>
 </head>
 <body class="pg-{key}">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@ LAYOUT = """<!DOCTYPE html>
 </header>
 <div class="menu-ov" id="menu" aria-label="Menu">
   <nav aria-label="Mobile">{mnav}</nav>
-  <div class="mfoot"><span>15001 N Hayden Rd Ste 111, Scottsdale</span><a href="tel:+18776460167">(877) 646-0167</a><span>Mon to Fri, 9 AM to 5 PM</span></div>
+  <div class="mfoot"><span>15001 N Hayden Rd Ste 111, Scottsdale</span><a href="tel:+18776460167">(877) 646-0167</a><span>Mon to Fri, 9 AM to 4 PM · By appointment</span></div>
 </div>
 <main id="main">
 {body}

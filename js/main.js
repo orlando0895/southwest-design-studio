@@ -323,9 +323,10 @@
   /* ---- about: film ---- */
   var film = $(".film");
   if (film) {
-    var fv = $("video", film);
+    var fv = $("video", film), wide = matchMedia("(min-width:1024px)");
+    if (wide.matches && fv.dataset.posterP) fv.poster = fv.dataset.posterP;
     $(".film-play", film).addEventListener("click", function () {
-      fv.src = innerHeight > innerWidth * 1.05 && fv.dataset.portrait ? fv.dataset.portrait : fv.dataset.src;
+      fv.src = (wide.matches || innerHeight > innerWidth * 1.05) && fv.dataset.portrait ? fv.dataset.portrait : fv.dataset.src;
       fv.controls = true; fv.loop = true; film.classList.add("playing"); play(fv);
     });
   }
