@@ -298,7 +298,7 @@
     var paintGrid = function () { $$(".sw", grid).forEach(function (b) { b.setAttribute("aria-pressed", VL.has(b.getAttribute("data-id")) ? "true" : "false"); }); };
     var openFinish = function (room, it) {
       var id = fid(room, it[0]);
-      openSheet('<div class="s-media"><img src="' + BASE + 'img/materials/' + esc(it[0]) + '.webp?v=' + TV + '" alt="' + esc(it[1]) + '"></div><p class="num">' + esc(ROOMS[room].t) + '</p><h3 style="margin-top:.5rem">' + esc(it[1]) + '</h3><p class="s-sub">' + esc(it[2]) + ' Ask to see it on the showroom floor.</p>' +
+      openSheet('<div class="s-media"><img src="' + BASE + 'img/materials/' + (it[3] ? 'big/' : '') + esc(it[0]) + '.webp?v=' + TV + '" alt="' + esc(it[1]) + '"></div><p class="num">' + esc(ROOMS[room].t) + '</p><h3 style="margin-top:.5rem">' + esc(it[1]) + '</h3><p class="s-sub">' + esc(it[2]) + ' Ask to see it on the showroom floor.</p>' +
         '<button class="btn add" type="button" data-save="' + esc(id) + '" data-label="' + esc(flabel(room, it[1])) + '" data-on="Saved to your visit. Tap to remove" data-off="Add to my visit"><span class="t">Add to my visit</span>' + CHECK + '</button>', it[1]);
     };
     var render = function (room) {
