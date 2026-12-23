@@ -836,3 +836,5 @@ body.leaving{opacity:0;transition:opacity .26s ease}
   .sheet.side .s-media.fit{flex:0 0 auto;width:min(48%,calc(68svh*var(--ar)));margin:0}
   .sheet.side .s-txt{flex:1;min-width:0;padding-right:2.6rem}
 }
+.fc-d{display:none}
+@media (min-width:1024px){.fc-m{display:none}.fc-d{display:inline}}
