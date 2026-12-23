@@ -826,3 +826,4 @@ body.leaving{opacity:0;transition:opacity .26s ease}
 @media (min-width:1024px){[aria-labelledby="s3-h"] .svc-media{overflow:hidden}[aria-labelledby="s3-h"] .svc-media img{transform:scale(1.18);transform-origin:100% 0}}
 @media (min-width:1024px){#fl-h{font-size:clamp(2.4rem,3.3vw,3.4rem);line-height:1.02}}
 .hh .num,.hh-cap{text-shadow:0 0 3px rgba(0,0,0,.9),0 1px 12px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6)}
+@media (min-width:1024px){.st-card{height:min(86svh,780px);max-height:none;width:auto;max-width:none;aspect-ratio:9/16}.st-s figcaption b{font-size:1.9rem}.stories{padding:clamp(3rem,5vw,5rem) 0}}

@@ -227,6 +227,7 @@
   /* ---- stories ---- */
   var st = $(".st-card");
   if (st) {
+    if (matchMedia("(min-width:1024px)").matches) $$("video[data-src-d]", st).forEach(function (v) { v.dataset.src = v.dataset.srcD; v.poster = v.dataset.posterD; });
     var slides = $$(".st-s", st), bars = $$(".st-bars b", st), sv = $(".st-foot .save", st), idx = 0, startT = 0, held = false, inView = false, dur = 5000, pausedAt = 0;
     var slideV = function (i) { return $("video", slides[i]); };
     var show = function (i) {
