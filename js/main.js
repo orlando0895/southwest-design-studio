@@ -129,8 +129,15 @@
     opener = d.activeElement;
     sheet.setAttribute("aria-label", label || "Details");
     sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><div class="sheet-in"><button class="s-x" type="button" aria-label="Close">' + X + "</button>" + html + "</div>";
-    sheet.scrollTop = 0;
-    bd.classList.add("open"); sheet.classList.add("open");
+    sheet.scrollTop = 0; sheet.classList.remove("side");
+    // the photo frame takes the shape of the photo: tall beside the text on desktop, wide above it
+    var inn = $(".sheet-in", sheet), med = $(".s-media", sheet), pic = med && $("img", med);
+    if (med) { var tx = d.createElement("div"); tx.className = "s-txt"; while (med.nextSibling) tx.appendChild(med.nextSibling); inn.appendChild(tx); }
+    var shown = false, reveal = function () { if (shown || !d.contains(inn)) return; shown = true; bd.classList.add("open"); sheet.classList.add("open"); };
+    if (pic) {
+      var fit = function () { if (pic.naturalWidth && d.contains(pic)) { var ar = pic.naturalWidth / pic.naturalHeight; med.style.setProperty("--ar", ar.toFixed(4)); med.classList.add("fit"); sheet.classList.toggle("side", ar < 1.15); if (innerWidth < 800) med.appendChild($(".s-x", sheet)); } reveal(); };
+      if (pic.complete && pic.naturalWidth) fit(); else { pic.addEventListener("load", fit); pic.addEventListener("error", reveal); setTimeout(reveal, 700); }
+    } else reveal();
     if (lenis) lenis.stop(); body.style.overflow = "hidden";
     $(".s-x", sheet).addEventListener("click", closeSheet);
     bindSaves(sheet);
