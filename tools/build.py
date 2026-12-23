@@ -74,7 +74,7 @@ LAYOUT = """<!DOCTYPE html>
   <div class="wrap">
     <div class="ft-grid">
       <div><div class="brand-w"><a class="brand" href="{pre}" aria-label="Southwest Design Studio, home"><img src="{pre}img/brand/logo-sm.webp?v=2" onerror="this.onerror=null;this.src='{pre}img/brand/logo-sm.png'" alt="Southwest Design Studio, LLC" width="562" height="165" loading="lazy"></a><a class="div-of" href="https://swcorridor.com" target="_blank" rel="noopener">A Division of Southwest Corridor, LLC</a></div><p style="margin-top:.6rem;max-width:22rem">A luxury interior design showroom serving Paradise Valley, North Scottsdale, Arcadia, Fountain Hills, Carefree and the East Valley. Part of the Southwest Corridor group.</p></div>
-      <div><p>15001 N Hayden Rd Ste 111<br>Scottsdale, AZ 85260</p><p style="margin-top:.5rem"><a href="tel:+18776460167">(877) 646-0167</a> &middot; Mon to Fri, 9 to 5</p></div>
+      <div><p>15001 N Hayden Rd Ste 111<br>Scottsdale, AZ 85260</p><p style="margin-top:.5rem"><a href="tel:+18776460167">(877) 646-0167</a> &middot; Mon to Fri, 9 to 4, by appointment</p></div>
       <nav aria-label="Footer">{fnav}</nav>
     </div>
     <p class="ft-base">&copy; 2026 Southwest Design Studio, LLC. All rights reserved. <a href="{pre}privacy/">Privacy policy</a></p>
