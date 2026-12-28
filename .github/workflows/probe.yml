@@ -1,0 +1,15 @@
+name: Probe server name
+on: { push: { branches: [probe-server-name] } }
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          timeout 20 openssl s_client -connect southwestdesignstudio.com:21 -starttls ftp </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || true
+          for n in southwestdesignstudio.com ns8325.websitewelcome.com ns8325.hostgator.com; do
+            echo "$n: $(timeout 20 openssl s_client -connect southwestdesignstudio.com:21 -starttls ftp -verify_hostname $n </dev/null 2>/dev/null | grep -m1 'Verify return code')"
+          done
+          curl -sSI https://southwestdesignstudio.com | head -3
+          curl -sv https://southwestdesignstudio.com -o /dev/null 2>&1 | grep -E "subject|issuer|expire|SSL cert" || true
