@@ -15,7 +15,7 @@ jobs:
       - run: tools/package.sh "$RUNNER_TEMP/live"
       - name: Upload
         env:
-          FTP_HOST: southwestdesignstudio.com
+          FTP_HOST: ns8325.websitewelcome.com  # the hosting server's own name; its security certificate only matches this
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: tools/upload.sh "$RUNNER_TEMP/live"
