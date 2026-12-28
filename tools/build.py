@@ -3,11 +3,12 @@
 Run: python3 tools/build.py   (then commit the generated index.html files)
 data-hf="path" on media becomes data-src only when that Higgsfield file exists.
 """
-import pathlib, re
+import os, pathlib, re
 
-# Launch switch: set LAUNCH = True once the custom domain is connected.
-SITE = "https://orlando0895.github.io/southwest-design-studio"
-LAUNCH = False
+# This repo's GitHub Pages copy stays a hidden preview (noindex).
+# The live build (tools/package.sh) sets SITE_URL and LAUNCH=1 for southwestdesignstudio.com.
+SITE = os.environ.get("SITE_URL", "https://orlando0895.github.io/southwest-design-studio")
+LAUNCH = os.environ.get("LAUNCH") == "1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 
