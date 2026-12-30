@@ -119,7 +119,7 @@ def hf(body, pre):
 for key, p in PAGES.items():
     pre = p["pre"]
     body = (ROOT / "src/pages" / f"{key}.html").read_text()
-    body = body.replace("{pre}", pre).replace("{arrow}", ARROW)
+    body = body.replace("{pre}", pre).replace("{arrow}", ARROW).replace("{sitekey}", os.environ.get("TURNSTILE_SITE_KEY", ""))
     body = hf(body, pre)
     extra = f'<script src="{pre}js/walk.js" defer></script>' if key == "about" else ""
     html = LAYOUT.format(robots=("" if LAUNCH else '<meta name="robots" content="noindex, nofollow">'), site=SITE, outurl=("" if key == "home" else p["out"].replace("index.html","")),title=p["title"], desc=p["desc"], pre=pre, arrow=ARROW, key=key, word=WORDS[key],

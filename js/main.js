@@ -443,7 +443,7 @@
     });
   }
 
-  /* ---- private preview form (fields and endpoint unchanged) ---- */
+  /* ---- private preview form (captcha and email handled by contact.php) ---- */
   var form = d.getElementById("preview-form");
   if (form) {
     var note = d.getElementById("form-note");
@@ -460,20 +460,45 @@
       if (!cv || cv.indexOf("My visit list:") === 0) form.message.value = line() ? line() + " " : "";
     };
     d.addEventListener("vl:change", paintChips); paintChips();
+    /* The captcha token is checked on our own server (contact.php), which emails the request.
+       "Thank you" shows only when that server confirms the email went out. */
+    var key = form.getAttribute("data-sitekey"), box = d.getElementById("form-check"), opened = Date.now(), widget = null, loading = false;
+    var FAIL = "Your request did not go through. Please try again, or call us at (877) 646-0167.";
+    var loadCheck = function () {
+      if (loading || !key) return; loading = true;
+      window.swdsCheck = function () { widget = window.turnstile.render(box, { sitekey: key, theme: "dark", size: "flexible" }); };
+      var s = d.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=swdsCheck"; s.async = true;
+      s.onerror = function () { loading = false; }; d.head.appendChild(s);
+    };
+    form.addEventListener("focusin", loadCheck);
+    if ("IntersectionObserver" in window) { var fo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { fo.disconnect(); loadCheck(); } }, { rootMargin: "400px" }); fo.observe(form); } else loadCheck();
+    var post = function (body) { return fetch(BASE + "contact.php", { method: "POST", headers: { "Accept": "application/json" }, body: body, credentials: "same-origin" }); };
+    // the web host runs its own first-visit browser check on scripts (it answers 409); let it finish in a hidden frame
+    var hostCheck = function () {
+      return new Promise(function (done) {
+        var f = d.createElement("iframe"), n = 0; f.hidden = true; f.title = "Browser check"; f.src = BASE + "contact.php"; d.body.appendChild(f);
+        var t = setInterval(function () { var ok = false; try { ok = /ready/.test(f.contentDocument.body.textContent); } catch (x) {} if (ok || ++n > 40) { clearInterval(t); f.remove(); done(); } }, 200);
+      });
+    };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = form.name.value.trim(), email = form.email.value.trim();
-      if (!name || !email || email.indexOf("@") < 0) { note.textContent = "Please add your name and a valid email so we can reach you."; (!name ? form.name : form.email).focus(); return; }
+      if (!name || !form.email.checkValidity() || !email) { note.textContent = "Please add your name and a valid email so we can reach you."; (!name ? form.name : form.email).focus(); return; }
+      if (!key) { note.innerHTML = 'This is a preview copy of the site. Please send your request at <a href="https://southwestdesignstudio.com/visit/#preview">southwestdesignstudio.com</a>.'; return; }
+      loadCheck();
+      var token = widget !== null && window.turnstile ? window.turnstile.getResponse(widget) : "";
+      if (!token) { note.textContent = "Please wait for the security check above the button to finish, then try again. If it does not load, call us at (877) 646-0167."; return; }
       note.textContent = "Sending your request...";
       var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-      var data = { name: name, phone: form.phone.value.trim(), email: email, message: form.message.value.trim(), _subject: "Private preview request - Southwest Design Studio" };
-      // the saved list always travels as its own field, whatever the visitor typed
-      data["Visit list"] = VL.items.length ? VL.items.map(function (x) { return x.label; }).join("; ") : "Nothing saved";
-      fetch("https://formsubmit.co/ajax/sbankosz@swcorridor.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json(); })
+      var body = new URLSearchParams({ name: name, phone: form.phone.value.trim(), email: email, message: form.message.value.trim(), contact_ref: form.contact_ref.value, elapsed: String(Date.now() - opened), "cf-turnstile-response": token,
+        // the saved list always travels as its own field, whatever the visitor typed
+        visit_list: VL.items.map(function (x) { return x.label; }).join("; ") });
+      post(body)
+        .then(function (r) { return r.status === 409 ? hostCheck().then(function () { return post(body); }) : r; })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.ok !== true) throw new Error(j.reason || "failed"); }); })
         .then(function () { note.textContent = "Thank you, " + name.split(" ")[0] + ". Your preview request is on its way. We will be in touch shortly."; form.reset(); })
-        .catch(function () { note.textContent = "Something did not go through. Please call us at (877) 646-0167 instead."; })
-        .then(function () { btn.disabled = false; });
+        .catch(function (x) { note.textContent = x && x.message === "busy" ? "We already have several requests from you. Please call us at (877) 646-0167." : FAIL; })
+        .then(function () { btn.disabled = false; if (window.turnstile && widget !== null) window.turnstile.reset(widget); });
     });
   }
 

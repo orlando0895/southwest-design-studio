@@ -12,7 +12,12 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-      - run: tools/package.sh "$RUNNER_TEMP/live"
+      - name: Build the live site
+        env:
+          TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: tools/package.sh "$RUNNER_TEMP/live"
       - name: Upload
         env:
           FTP_HOST: ns8325.websitewelcome.com  # the hosting server's own name; its security certificate only matches this

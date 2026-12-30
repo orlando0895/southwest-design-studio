@@ -838,3 +838,8 @@ body.leaving{opacity:0;transition:opacity .26s ease}
 }
 .fc-d{display:none}
 @media (min-width:1024px){.fc-m{display:none}.fc-d{display:inline}}
+
+.fref{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fcheck:empty{display:none}
+.fcheck{min-height:65px}
+.form-note a{color:inherit;text-decoration:underline}
