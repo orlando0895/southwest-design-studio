@@ -90,7 +90,7 @@
   // portfolio reel: widescreen inline everywhere; tapping it on a phone opens the vertical cut full screen
   $$("video[data-src-p]").forEach(function (v) {
     var frame = v.parentElement; if (!frame) return;
-    frame.setAttribute("role", "button"); frame.setAttribute("tabindex", "0"); frame.setAttribute("aria-label", "Play the highlight reel full screen");
+    frame.setAttribute("role", "button"); frame.setAttribute("tabindex", "0"); frame.setAttribute("aria-label", "Play the highlight reel in full-screen mode");
     var open = function () {
       var tall = innerHeight > innerWidth;
       var ov = d.createElement("div"); ov.className = "reel-ov";
@@ -180,7 +180,7 @@
   };
   function listSheet() {
     var rows = VL.items.map(function (x) { return '<li><span>' + esc(x.label) + '</span><button type="button" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.label) + '">Remove</button></li>'; }).join("");
-    openSheet('<h3>Your visit list</h3><p class="s-sub">We will have these pulled and waiting when you arrive.</p><ul>' + (rows || '<li><span>Nothing saved yet.</span></li>') + '</ul><a class="btn" href="' + BASE + 'visit/#preview">Send to a designer' + ARROW + "</a>", "Your visit list");
+    openSheet('<h3>Your Visit List</h3><p class="s-sub">We will have these pulled and waiting when you arrive.</p><ul>' + (rows || '<li><span>Nothing saved yet.</span></li>') + '</ul><a class="btn" href="' + BASE + 'visit/#preview">Send to a designer' + ARROW + "</a>", "Your visit list");
     $$("[data-rm]", sheet).forEach(function (b) { b.addEventListener("click", function () { VL.remove(b.getAttribute("data-rm")); b.closest("li").remove(); if (!VL.items.length) closeSheet(); }); });
   }
   $(".go", vbar).addEventListener("click", listSheet);
@@ -298,7 +298,7 @@
     var paintGrid = function () { $$(".sw", grid).forEach(function (b) { b.setAttribute("aria-pressed", VL.has(b.getAttribute("data-id")) ? "true" : "false"); }); };
     var openFinish = function (room, it) {
       var id = fid(room, it[0]);
-      openSheet('<div class="s-media"><img src="' + BASE + 'img/materials/' + (it[3] ? 'big/' : '') + esc(it[0]) + '.webp?v=' + TV + '" alt="' + esc(it[1]) + '"></div><p class="num">' + esc(ROOMS[room].t) + '</p><h3 style="margin-top:.5rem">' + esc(it[1]) + '</h3><p class="s-sub">' + esc(it[2]) + ' Ask to see it on the showroom floor.</p>' +
+      openSheet('<div class="s-media"><img src="' + BASE + 'img/materials/' + (it[3] ? 'big/' : '') + esc(it[0]) + '.webp?v=' + TV + '" alt="' + esc(it[1]) + '"></div><p class="num">' + esc(ROOMS[room].t) + '</p><h3 style="margin-top:.5rem">' + esc(it[1]) + '</h3><p class="s-sub">' + esc(it[2]) + ' Ask to see it during your visit.</p>' +
         '<button class="btn add" type="button" data-save="' + esc(id) + '" data-label="' + esc(flabel(room, it[1])) + '" data-on="Saved to your visit. Tap to remove" data-off="Add to my visit"><span class="t">Add to my visit</span>' + CHECK + '</button>', it[1]);
     };
     var render = function (room) {
@@ -389,7 +389,7 @@
         pli.forEach(function (li) { li.hidden = f !== "all" && li.getAttribute("data-cat") !== f; });
       });
     });
-    var pfOpen = function (b) { openSheet('<div class="s-media pf-full"><img src="' + esc(b.getAttribute("data-full")) + '" alt="' + esc(b.getAttribute("data-cap")) + ' project"></div><p class="num">' + esc(b.getAttribute("data-cap")) + '</p><h3 style="margin-top:.5rem">' + esc(b.getAttribute("data-t")) + '</h3><p class="s-sub">Built by Southwest Builders &amp; Design. See the finishes behind it on our showroom floor.</p><a class="btn" href="' + BASE + 'visit/#preview">Plan a visit' + ARROW + '</a>', b.getAttribute("data-t")); };
+    var pfOpen = function (b) { openSheet('<div class="s-media pf-full"><img src="' + esc(b.getAttribute("data-full")) + '" alt="' + esc(b.getAttribute("data-cap")) + ' project"></div><p class="num">' + esc(b.getAttribute("data-cap")) + '</p><h3 style="margin-top:.5rem">' + esc(b.getAttribute("data-t")) + '</h3><p class="s-sub">Built by Southwest Builders &amp; Design. See the finishes behind it in our showroom.</p><a class="btn" href="' + BASE + 'visit/#preview">Plan a visit' + ARROW + '</a>', b.getAttribute("data-t")); };
     pfg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pfOpen(b); });
     // phones: two endless columns drifting in opposite directions (left down, right up)
     var mq = matchMedia("(max-width:759px)"), mar = null;
@@ -438,7 +438,7 @@
       b.addEventListener("click", function () {
         var k = b.getAttribute("data-z"), z = Z[k]; if (!z) return; light(k);
         var media = z.v ? '<video muted loop playsinline poster="' + BASE + z.p + '" src="' + BASE + z.v + '"></video>' : '<img src="' + BASE + z.p + '" alt="">';
-        openSheet('<div class="s-media' + (z.held ? " held" : "") + '">' + media + '</div><p class="num">Level 0' + z.lv + '</p><h3 style="margin-top:.5rem">' + esc(z.t) + '</h3><p class="s-sub">' + esc(z.d) + "</p>" + (z.b ? '<p class="s-brand">On display: ' + esc(z.b) + "</p>" : "") + '<button class="save" type="button" data-save="zone:' + k + '" data-label="' + esc(z.t) + '">Save to my visit</button>', z.t);
+        openSheet('<div class="s-media' + (z.held ? " held" : "") + '">' + media + '</div><p class="num">' + (z.lv === 1 ? "First Floor" : "Second Floor") + '</p><h3 style="margin-top:.5rem">' + esc(z.t) + '</h3><p class="s-sub">' + esc(z.d) + "</p>" + (z.b ? '<p class="s-brand">On display: ' + esc(z.b) + "</p>" : "") + '<button class="save" type="button" data-save="zone:' + k + '" data-label="' + esc(z.t) + '">Save to my visit</button>', z.t);
       });
     });
   }
