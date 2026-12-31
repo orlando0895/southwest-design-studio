@@ -18,7 +18,7 @@ for k in ("TURNSTILE_SECRET_KEY", "TURNSTILE_SITE_KEY"):
     if not re.fullmatch(r"[\w-]{15,}", v[k]): sys.exit(k + " does not look like a Cloudflare key")
 if v["TURNSTILE_SECRET_KEY"] == v["TURNSTILE_SITE_KEY"] or len(v["TURNSTILE_SITE_KEY"]) > len(v["TURNSTILE_SECRET_KEY"]): sys.exit("The two Cloudflare keys look swapped")
 q = lambda s: "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
-open(sys.argv[1], "w").write("<?php\nif (!defined('SWDS_CONTACT')) { http_response_code(404); exit; }\nreturn array(\n  'to' => %s,\n  'from' => 'website@orlandotaylor.com',\n  'resend' => %s,\n  'secret' => %s,\n  'hosts' => array('southwestdesignstudio.com', 'www.southwestdesignstudio.com'),\n);\n" % (q(v["CONTACT_EMAIL"]), q(v["RESEND_API_KEY"]), q(v["TURNSTILE_SECRET_KEY"])))
+open(sys.argv[1], "w").write("<?php\nif (!defined('SWDS_CONTACT')) { http_response_code(404); exit; }\nreturn array(\n  'to' => %s,\n  'from' => 'website@southwestdesignstudio.com',\n  'resend' => %s,\n  'secret' => %s,\n  'hosts' => array('southwestdesignstudio.com', 'www.southwestdesignstudio.com'),\n);\n" % (q(v["CONTACT_EMAIL"]), q(v["RESEND_API_KEY"]), q(v["TURNSTILE_SECRET_KEY"])))
 PY
 if grep -rlE 'noindex|github\.io|lovable\.app' "$OUT" --include=*.html --include=*.xml --include=*.txt --include=*.js; then echo "Preview settings leaked into the live build"; exit 1; fi
 echo "Built $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"
