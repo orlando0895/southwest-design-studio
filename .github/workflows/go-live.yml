@@ -16,7 +16,7 @@ jobs:
         env:
           TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
-          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          FORMSPREE_ID: ${{ secrets.FORMSPREE_ID }}
         run: tools/package.sh "$RUNNER_TEMP/live"
       - name: Upload
         env:

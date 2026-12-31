@@ -41,7 +41,7 @@ LAYOUT = """<!DOCTYPE html>
 <meta property="og:site_name" content="Southwest Design Studio">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{site}/media/og.jpg?v=2">
+<meta property="og:image" content="{site}/media/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Southwest Design Studio: the Black and Brass kitchen in the Scottsdale showroom">

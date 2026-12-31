@@ -497,7 +497,7 @@
         .then(function (r) { return r.status === 409 ? hostCheck().then(function () { return post(body); }) : r; })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.ok !== true) throw new Error(j.reason || "failed"); }); })
         .then(function () { note.textContent = "Thank you, " + name.split(" ")[0] + ". Your preview request is on its way. We will be in touch shortly."; form.reset(); })
-        .catch(function (x) { note.textContent = x && x.message === "busy" ? "We already have several requests from you. Please call us at (877) 646-0167." : FAIL; })
+        .catch(function (x) { note.textContent = x && x.message === "busy" ? "We already have several requests from you. Please call us at (877) 646-0167." : FAIL + (x && /^send-/.test(x.message) ? " (Code " + x.message.slice(5) + ")" : ""); })
         .then(function () { btn.disabled = false; if (window.turnstile && widget !== null) window.turnstile.reset(widget); });
     });
   }
