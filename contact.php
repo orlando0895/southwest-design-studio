@@ -1,5 +1,5 @@
 <?php
-/* Private preview form: checks the captcha, then hands the request to Formspree, which emails it to the studio.
+/* Private preview form: checks the captcha, then emails the request to the studio through Resend.
    (The web host's own mail never reached the studio's Microsoft inbox, so this does not use it.)
    Settings live in contact-config.php, which tools/package.sh writes from GitHub secrets. Never commit that file. */
 define('SWDS_CONTACT', true);
@@ -36,7 +36,7 @@ $method = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET'
 if ($method !== 'POST') { header('Content-Type: text/html; charset=utf-8'); echo '<!doctype html><title>Contact</title><p>ready</p>'; exit; }
 
 $cfg = is_file(__DIR__ . '/contact-config.php') ? include __DIR__ . '/contact-config.php' : null;
-if (!is_array($cfg) || empty($cfg['formspree']) || empty($cfg['secret']) || empty($cfg['hosts'])) answer(500, false, 'setup');
+if (!is_array($cfg) || empty($cfg['to']) || empty($cfg['resend']) || empty($cfg['secret']) || empty($cfg['hosts'])) answer(500, false, 'setup');
 
 $name = one_line(field('name'), 100);
 $email = one_line(field('email'), 200);
@@ -66,16 +66,17 @@ if (count($recent) >= 5) answer(429, false, 'busy');
 $recent[] = time();
 @file_put_contents($f, implode(',', $recent), LOCK_EX);
 
+$text = "New private preview request from the website\n\nName: $name\nEmail: $email\nPhone: " . ($phone !== '' ? $phone : 'Not given')
+  . "\nVisit list: " . ($list !== '' ? $list : 'Nothing saved') . "\n\nMessage:\n" . ($message !== '' ? $message : 'None') . "\n\nReply to this email to answer $name directly.\n";
 $send = json_encode(array(
-  '_subject' => 'Private preview request: ' . mb_substr($name, 0, 60, 'UTF-8'),
-  'name' => $name,
-  'email' => $email, // replies go straight to the visitor
-  'phone' => $phone !== '' ? $phone : 'Not given',
-  'visit_list' => $list !== '' ? $list : 'Nothing saved',
-  'message' => $message !== '' ? $message : 'None',
+  'from' => 'Southwest Design Studio website <' . $cfg['from'] . '>',
+  'to' => array($cfg['to']),
+  'reply_to' => $email,
+  'subject' => 'Private preview request: ' . mb_substr($name, 0, 30, 'UTF-8'),
+  'text' => $text,
 ));
-$api = isset($cfg['send_url']) ? $cfg['send_url'] : 'https://formspree.io/f/' . $cfg['formspree'];
-list($status, $raw) = post_to($api, $send, array('Content-Type: application/json', 'Accept: application/json', 'Referer: https://southwestdesignstudio.com/visit/'));
+$api = isset($cfg['send_url']) ? $cfg['send_url'] : 'https://api.resend.com/emails';
+list($status, $raw) = post_to($api, $send, array('Authorization: Bearer ' . $cfg['resend'], 'Content-Type: application/json', 'Accept: application/json', 'User-Agent: southwestdesignstudio.com'));
 $sent = is_string($raw) ? json_decode($raw, true) : null;
-if ($status !== 200 || !is_array($sent) || !isset($sent['ok']) || $sent['ok'] !== true) answer(502, false, 'send-' . $status);
+if ($status !== 200 || !is_array($sent) || empty($sent['id'])) answer(502, false, 'send-' . $status);
 answer(200, true);
